@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Semester CGPA — MyCGPA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <div class="card-head">
+        <h2>Semester CGPA Calculator</h2>
+        <p class="muted">Enter each semester's SGPA. Choose whether to compute a simple average or a credit-weighted CGPA.</p>
+      </div>
+      <div class="card-body">
+        <table id="sem-table" class="smooth-table">
+          <thead><tr><th>Semester</th><th>SGPA</th><th>Credits (optional)</th><th></th></tr></thead>
+          <tbody id="sem-body"></tbody>
+        </table>
+        <div class="row actions">
+          <button id="add-sem" class="btn">+ Add semester</button>
+          <div style="flex:1"></div>
+          <select id="mode" class="btn" style="min-width:160px">
+            <option value="simple">Simple average (equal weight)</option>
+            <option value="weighted">Weighted by credits (if provided)</option>
+          </select>
+          <button id="calc-sem" class="btn primary large">Compute CGPA</button>
+        </div>
+        <div id="sem-result" class="result-card" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="notes muted">
+      <p>Quick: for simple average, CGPA = sum(SGPA)/n. For weighted, CGPA = sum(SGPA * credits)/sum(credits). Empty credit fields are ignored in weighted mode.</p>
+    </section>
+
+  </main>
+  <footer class="site-footer"><div class="container small">Back to <a href="/">MyCGPA home</a></div></footer>
+  <script src="/static/semesters.js"></script>
+</body>
+</html>
